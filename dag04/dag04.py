@@ -14,14 +14,15 @@ p2=0
 def min_length(word):
     #Deel het woord op in steeds grotere groepen/intervallen
     for i in range(1,len(word)+1): #minimum 1, max het hele woord
-        for j in range(0,i):
+        
+        for j in range(0,i) :#Hoe groter de interval, hoe meer verschillende sets van letters er zijn
             #print(j,word[j::i],len(set(word[j::i])-{'?'}))
             
-            #Lengte van de set zoner ? erin moet 1 of 0 zijn
-            if len(set(word[j::i])-{'?'})!=1 and len(set(word[j::i])-{'?'})!=0:
+            #Lengte van de set zonder ? erin moet 1 of 0 zijn
+            if len(set(word[j::i])-{'?'})>1:
                 break
                
-            #Als we daadwerkelijk bij de laatste aankomen, dus alle sets hebben max 1 letter
+            #Als we daadwerkelijk bij de laatste aankomen, dus alle sets hebben max 1 letter (of ?)
             if j==i-1:
                 #print("found",i)
                 return(i)    
@@ -31,7 +32,7 @@ def min_length(word):
 f = open("input.txt", "r")
 total_code=""
 for i,line in enumerate(f):
-    line=line.replace('(','').replace(')','').replace('=','').replace('\n','')
+    line=line.replace('\n','')
     total_code+=line
     p1+=min_length(line)
 f.close()
