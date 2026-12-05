@@ -32,7 +32,7 @@ def press(btn,value):
 
 stack=deque([[0,0]])
 all_digits=set()
-pos_numbers2=set()
+all_n3=set()
 max_n=0
 while stack:
     value,n=stack.popleft()
@@ -45,14 +45,15 @@ while stack:
         #Dit getal al gehad, niet doorgaan
         if new_val in all_digits:
             continue
-        
+        max_n=max(max_n,n+1)
         stack.append([new_val,n+1])
         all_digits.add(new_val)
         
         #p1, alle waardes die je in 3 keer drukken kan bereiken
         if n<3:
-            pos_numbers2.add(new_val)
+            all_n3.add(new_val)
 
-print("Part 1",sum(list(pos_numbers2)))
+print("Part 1",sum(list(all_n3)))
 print("Part 2",sum(list(all_digits)))
+print("Max",max_n,"presses")
 print("--- %s ms ---" % ((time.time_ns() - start_time)/1000000))
