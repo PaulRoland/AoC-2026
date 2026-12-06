@@ -15,7 +15,7 @@ f = open("input.txt", "r")
 conn=dict()
 
 def flip_rotate(flip_r,flip_c,rot,locations):
-    output=list()
+    locations_fr=list()
     for loc in locations:
         if flip_r==True: #spiegel de rows
             loc[0]=-loc[0]
@@ -30,8 +30,8 @@ def flip_rotate(flip_r,flip_c,rot,locations):
         if rotation==-1: #Draai de andere kant op
             loc=loc[::-1]
             loc[0]=-loc[0]
-        output.append(loc)
-    return output
+        locations_fr.append(loc)
+    return locations_fr
 
 def get_flip_rotate(a,b,a_goal,b_goal):
     flip_r,flip_c,rotation=[False,False,0]    
