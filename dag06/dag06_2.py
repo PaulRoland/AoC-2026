@@ -50,8 +50,8 @@ for i,line in enumerate(f):
     line=line.replace('-',',').replace(')','').replace('=','').replace('\n','')
     ids=[int(d) for d in line.split(',')]
     ida=ids[0]
-    
-    #Maak de verbindingen in een dictionary
+
+    #Maak de complete verbindingen in een dictionary
     for idb in ids[1:]: 
         if ida in conn:
             conn[ida].append(idb)
@@ -61,10 +61,9 @@ for i,line in enumerate(f):
             conn[idb].append(ida)
         else:
             conn[idb]=[ida]              
-    
 f.close()
 
-#Zoek een hoekpunt
+#Zoek een willekeurig hoekpunt, (2 verbindingen)
 start=0
 for ida in conn:
     if len(conn[ida])==2:
@@ -89,16 +88,16 @@ for drc in [[0,1],[1,0]]:
         for new_id in conn[cur_id]:
             if new_id in visited:
                 continue
-            if len(conn[new_id])==3:
+            if len(conn[new_id])==3: #Ander punt op rand
                 visited.add(new_id)
                 stack.append(new_id)
                 dc+=drc[1]
                 dr+=drc[0]
-            if len(conn[new_id])==2:
+            if len(conn[new_id])==2: #Hoekpunt
                 visited.add(new_id)
                 grid[dr+drc[0],dc+drc[1]]=new_id
 
-#Vul de vlakken, je weet links en boven en welke je al gehad hebt. Randen zijn al gedaan
+#Vul de vlakken, je weet links en boven en welke je al gehad hebt. Randen zijn al gedaan hierboven
 for rr in range(1,max_length):
     for cc in range(1,max_length):
         options_a=conn[grid[rr-1][cc]]
