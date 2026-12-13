@@ -1,0 +1,4 @@
+C is between E and D
+C is between A and B
+B is -3,-1 from D
+A is at +0,+0
